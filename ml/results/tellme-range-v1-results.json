@@ -1,0 +1,57 @@
+{
+ "model": "tellme-range-v1",
+ "target": "80% range for the price 24 hours ahead",
+ "method": "gradient-boosted forecast of the 24h move size, +-k",
+ "coins": 423,
+ "train_rows": 1000112,
+ "test_days": 30,
+ "k": 2.8030560331134455,
+ "baseline_k": 1.0717714454193261,
+ "test": {
+  "n": 280288,
+  "coverage": 0.8027279084370362,
+  "below": 0.12306627468889142,
+  "above": 0.07420581687407238,
+  "median_width": 0.11248547315336088,
+  "interval_score": 0.21180352197858704,
+  "baseline_coverage": 0.7994634090649617,
+  "baseline_median_width": 0.10503762678313672,
+  "baseline_interval_score": 0.2209646001283152,
+  "improvement_vs_baseline": 0.041459483303697864
+ },
+ "test_by_rank": {
+  "top 50": {
+   "n": 23856,
+   "coverage": 0.8174044265593562,
+   "below": 0.11774815560026827,
+   "above": 0.06484741784037559,
+   "median_width": 0.1049160606411575,
+   "interval_score": 0.17932736041761466,
+   "baseline_coverage": 0.8024396378269618,
+   "baseline_median_width": 0.09278291152368678,
+   "baseline_interval_score": 0.1771629747839555
+  },
+  "51-200": {
+   "n": 86297,
+   "coverage": 0.8018123457362365,
+   "below": 0.12332989559312607,
+   "above": 0.07485775867063744,
+   "median_width": 0.11422068629407334,
+   "interval_score": 0.20481648491451104,
+   "baseline_coverage": 0.7936197086804871,
+   "baseline_median_width": 0.10610246476103069,
+   "baseline_interval_score": 0.2085905969234409
+  },
+  "201-500": {
+   "n": 170135,
+   "coverage": 0.801134393275928,
+   "below": 0.12367825550298292,
+   "above": 0.07518735122108913,
+   "median_width": 0.11250073764001478,
+   "interval_score": 0.21990127757101147,
+   "baseline_coverage": 0.8020101683956857,
+   "baseline_median_width": 0.1065134098655901,
+   "baseline_interval_score": 0.23338280290132532
+  }
+ }
+}

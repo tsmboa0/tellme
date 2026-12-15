@@ -1,0 +1,32 @@
+{
+  "name": "tellme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tell Me: ask about any token, pool or wallet on Telegram, X or Discord, and get machine learning verdicts built on CoinGecko data",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "ask": "tsx --env-file=.env src/main.ts ask",
+    "start": "tsx --env-file=.env src/main.ts run",
+    "x-login": "tsx --env-file=.env src/main.ts x-login",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "discord.js": "^14.28.1",
+    "pg": "^8.23.1",
+    "satori": "^0.65.0",
+    "twitter-api-v2": "^1.31.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

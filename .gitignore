@@ -1,0 +1,13 @@
+node_modules/
+# secrets: never commit real keys
+.env
+.env.*
+!.env.example
+# bot state (X's rotating refresh token, sign-in in progress)
+.bot-state.json
+.x-login-pending.json
+# training data (re-download with ml/collect.mjs)
+ml/data/
+__pycache__/
+.venv/
+.DS_Store
