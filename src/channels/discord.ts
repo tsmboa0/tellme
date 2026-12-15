@@ -58,5 +58,10 @@ export async function runDiscord(token: string) {
     await m.reply({ ...(await respond(q || "help", m.author.id)), allowedMentions: { repliedUser: false } });
   }
 
-  await client.login(token);
+  // Stay here for as long as the connection lives: discord.js reconnects by itself, so returning after login would make
+  // the supervisor (channels/index.ts) open a second client, and every command would be answered twice.
+  client.on(Events.Error, (e) => console.error(`discord: ${e.message}`));
+  const ended = new Promise<never>((_, reject) => client.once(Events.Invalidated, () => reject(new Error("session invalidated"))));
+  try { await client.login(token); await ended; }
+  finally { await client.destroy(); }
 }
