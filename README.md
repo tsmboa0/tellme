@@ -14,7 +14,7 @@ Every verdict says how its model did on data it never saw.
 
 - **Telegram:** [@tell_analytics_bot](https://t.me/tell_analytics_bot). Message it directly, or use `/tell $BONK` in a group.
 - **X:** mention [@tellme_xyz](https://x.com/tellme_xyz) with a `$TICKER`, an address or a link. A bare `@tellme_xyz` under someone's post looks up what that post is about.
-- **Discord:** a `/tell` slash command, plus @mentions.
+- **Discord:** [add Tell Me to your server](https://discord.com/oauth2/authorize?client_id=1582378747825229955&scope=bot%20applications.commands&permissions=274878024704&integration_type=0), then use `/tell $BONK` or @mention it.
 - **Landing page:** https://tellanalytics.xyz/tellme
 
 Every reply leads with the verdict. The 1200×675 card puts the model's answer first:
@@ -29,7 +29,7 @@ Each card ends with the held-out check behind the verdict, with generic numbers 
 |---|---|---|
 | Question | Where will a listed token trade in 24h? (80% range) | Will a new Solana pool be dead or 70%+ lower in 24h? |
 | Data (all from CoinGecko) | Top 500 coins, hourly, 180 days: 6.1M price, volume and market-cap points | 21,184 Solana pools from 7 days of launches, with each pool's first 49 hours in 5-minute candles |
-| Training set | 1.42M labelled hours across 423 coins | 18,372 pool snapshots from 11,465 pools that traded |
+| Labelled data (training, calibration and test) | 1.42M hours across 423 coins | 18,372 snapshots of the 11,465 pools that traded enough to score |
 | Model | Gradient-boosted trees: 300 trees, 20 features | Gradient-boosted trees: 316 trees, 25 features |
 | Held-out test | The last 30 days: 280,288 forecasts | The newest quarter of pools: 4,595 snapshots |
 | Headline result | 80.3% of 80% ranges held; interval score 4.1% better than a volatility baseline | AUC 0.90; "very high" pools were dead or dumped 95% of the time, "low" pools 17% |
@@ -73,7 +73,7 @@ This model gives an 80% range for a listed token's price 24 hours from now.
 This model gives the chance that a Solana pool 1 to 30 hours old is **dead** (no trades at all in the last 6 hours of the next day) or **dumped** (its price a day later is at most 30% of now).
 
 **Data.**
-- Every Solana pool created over 7 days, listed by creation time with CoinGecko's `/onchain/pools/megafilter`. It lists dead pools as well as live ones, so the model learns from failures and not just survivors.
+- A sample of 21,184 Solana pools created over 7 days, listed by creation time with CoinGecko's `/onchain/pools/megafilter`: up to 60 per DEX for each hour. 11,465 of them traded enough to score. The megafilter lists dead pools as well as live ones, so the model learns from failures and not just survivors.
 - Sampled across PumpSwap, Meteora (DAMM v2 and DLMM), Raydium (AMM and CLMM), Orca and pump.fun.
 - Each pool's 5-minute candles from `/onchain/networks/solana/pools/{pool}/ohlcv/minute`.
 
@@ -120,7 +120,7 @@ Training lives in `ml/`:
 
 ## How the CoinGecko API is used
 
-CoinGecko is the core of Tell Me: both models were trained only on CoinGecko data, and every reply is built from it live. Every card and message credits it ("Data: CoinGecko").
+CoinGecko is the core of Tell Me: both models were trained only on CoinGecko data, and every reply is built from it live. Every card and message credits it ("Data provided by CoinGecko").
 
 | What | Endpoints | Used for |
 |---|---|---|
@@ -137,7 +137,7 @@ The key stays on the server: the bot calls CoinGecko itself, paced under the pla
 
 ## How Solana is used
 
-- **Solana pools are the dump-or-die model's world.** It was trained on 21,184 Solana pools (PumpSwap, Meteora, Raydium, Orca, pump.fun) and scores live Solana pools from their on-chain trading.
+- **Solana pools are the dump-or-die model's world.** It was built from 21,184 Solana pools (PumpSwap, Meteora, Raydium, Orca, pump.fun), 11,465 of which traded enough to learn from, and scores live Solana pools from their on-chain trading.
 - **Any Solana address works.** Paste a mint, a pool or a wallet: the bot tells them apart and answers. Wallets get their SPL token holdings and DEX trading PnL (CoinGecko's on-chain wallet API on Solana), their Solana perps record (Jupiter, Phoenix, Velocity) and who funded them, from Tell's Solana indexer.
 - **Solana perps.** `SOL perp` answers come from Tell's index of Solana perp venues: funding, open interest, liquidations and the positions closest to liquidation.
 
